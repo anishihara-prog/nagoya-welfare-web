@@ -43,7 +43,7 @@
     --font-sans: 'Noto Sans JP', sans-serif;
     --font-serif: 'Noto Serif JP', serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -87,6 +87,13 @@
     color: var(--text-light);
     max-width: 320px;
     line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hero-note {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 480px;
     margin-bottom: 24px;
   }
 
@@ -297,6 +304,14 @@
     border-top: 1px solid var(--border);
     line-height: 1.8;
   }
+  .footer-disclaimer {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
 
   /* 装飾ドット */
   .deco-dots {
@@ -337,6 +352,7 @@
 
   <h1>名古屋市の情報に、<br>迷わずたどり着け<br>るように。</h1>
   <p>名古屋市の行政サービスや支援制度に、もっと迷わずたどり着けるように。ご自身で検索する、相談員が調べる——それぞれの立場に合わせてつくったアプリをまとめました。</p>
+  <p class="hero-note">※本ページは個人が作成したものであり、名古屋市をはじめとする行政機関とは関係ありません。</p>
 
   <div class="tabs">
     <button class="tab active" onclick="scrollToSection('residents')"><span class="dot dot-gray"></span>住民・ご家族の方向け</button>
@@ -455,18 +471,24 @@
     { id: 'qr5', url: 'https://www.google.com/maps/d/viewer?mid=1vs3qPBtYaGNm1r7Wsz9_oV5vMFSscsU&ll=35.15535669709091,136.939095&z=12' }
   ];
   qrData.forEach(function(item) {
-    new QRCode(document.getElementById(item.id), {
-      text: item.url,
-      width: 120,
-      height: 120,
-      colorDark: '#2d2d2d',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.M
-    });
+    var el = document.getElementById(item.id);
+    if (el) {
+      new QRCode(el, {
+        text: item.url,
+        width: 120,
+        height: 120,
+        colorDark: '#2d2d2d',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
   });
 </script>
 
 <footer>
+  <div class="footer-disclaimer" role="note" aria-label="本ページに関する注釈">
+    ※本ページは個人が作成したものであり、名古屋市をはじめとする行政機関とは関係ありません。制度や手続きの最新情報・詳細は、各行政機関や公式窓口にてご確認ください。
+  </div>
   <p>掲載しているアプリの内容は、それぞれの提供元・制作者に帰属します。最新の情報は各アプリよりご確認ください。</p>
   <p style="margin-top:4px;">2026年9月更新</p>
 </footer>
