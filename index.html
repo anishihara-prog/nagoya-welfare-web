@@ -74,6 +74,15 @@
     height: 40px;
     pointer-events: none;
   }
+  .hero-top-note {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    max-width: 680px;
+  }
   .hero h1 {
     font-family: var(--font-serif);
     font-size: 32px;
@@ -87,13 +96,6 @@
     color: var(--text-light);
     max-width: 320px;
     line-height: 1.8;
-    margin-bottom: 14px;
-  }
-  .hero-note {
-    font-size: 11px;
-    color: var(--text-light);
-    line-height: 1.7;
-    max-width: 480px;
     margin-bottom: 24px;
   }
 
@@ -304,14 +306,6 @@
     border-top: 1px solid var(--border);
     line-height: 1.8;
   }
-  .footer-disclaimer {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-    color: var(--text);
-  }
 
   /* 装飾ドット */
   .deco-dots {
@@ -350,9 +344,10 @@
     <circle cx="390" cy="20" r="7" fill="#e8a0a0" opacity="0.5"/>
   </svg>
 
-  <h1>名古屋市の情報に、<br>迷わずたどり着け<br>るように。</h1>
-  <p>名古屋市の行政サービスや支援制度に、もっと迷わずたどり着けるように。ご自身で検索する、相談員が調べる——それぞれの立場に合わせてつくったアプリをまとめました。</p>
-  <p class="hero-note">※本ページは個人が作成したものであり、名古屋市をはじめとする行政機関とは関係ありません。</p>
+  <p class="hero-top-note">※本ページは個人が作成したものであり、名古屋市をはじめとする行政機関とは関係ありません。制度や手続きの最新情報・詳細は、各行政機関や公式窓口にてご確認ください。</p>
+
+  <h1>福祉の情報に、<br>迷わずたどり着け<br>るように。</h1>
+  <p>名古屋市の福祉サービスや支援制度に、もっと迷わずたどり着けるように。ご自身で検索する、相談員が調べる——それぞれの立場に合わせてつくったアプリをまとめました。</p>
 
   <div class="tabs">
     <button class="tab active" onclick="scrollToSection('residents')"><span class="dot dot-gray"></span>住民・ご家族の方向け</button>
@@ -486,9 +481,6 @@
 </script>
 
 <footer>
-  <div class="footer-disclaimer" role="note" aria-label="本ページに関する注釈">
-    ※本ページは個人が作成したものであり、名古屋市をはじめとする行政機関とは関係ありません。制度や手続きの最新情報・詳細は、各行政機関や公式窓口にてご確認ください。
-  </div>
   <p>掲載しているアプリの内容は、それぞれの提供元・制作者に帰属します。最新の情報は各アプリよりご確認ください。</p>
   <p style="margin-top:4px;">2026年9月更新</p>
 </footer>
